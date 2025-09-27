@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automation - TKS Industrial Co. Ltd</title>
+  <link rel="stylesheet" href="Automation.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f4f4;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: #fff;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      width: 250px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .details {
+      display: none;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #444;
+    }
+    .card.active .details { display: block; }
+
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 80%;
+      background: #fff;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #222;
+      color: #fff;
+    }
+    footer {
+      text-align: center;
+      margin: 20px;
+    }
+    .back-btn {
+      text-decoration: none;
+      padding: 10px 20px;
+      background: #222;
+      color: #fff;
+      border-radius: 8px;
+    }
+
+    /* Chatbot Styles */
+    #chatbot {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      background: #fff;
+    }
+    #chat-header {
+      background: #222;
+      color: #fff;
+      padding: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #chat-box {
+      height: 250px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f9f9f9;
+      font-size: 14px;
+    }
+    .bot { color: #333; margin: 5px 0; }
+    .user { color: #007bff; margin: 5px 0; text-align: right; }
+    #chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+    #user-input {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      outline: none;
+    }
+    #send-btn {
+      background: #222;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+    #chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #222;
+      color: #fff;
+      padding: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🤖 Automation Division</h1>
+    <p>At TKS, automation integrates robotics, AI, and IoT to optimize efficiency across industries.</p>
+  </header>
+
+  <!-- AI Systems at the TOP -->
+  <section class="functions">
+    <h2 style="text-align:center;">AI-Powered Systems</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Manufacturing Automation</h3>
+        <p>Robots assembling products...</p>
+        <div class="details">These robots increase precision, reduce defects, and improve production speed in industries like automotive and electronics.</div>
+      </div>
+      <div class="card">
+        <h3>Predictive Maintenance</h3>
+        <p>AI predicts failures...</p>
+        <div class="details">Sensors and AI models analyze patterns to predict breakdowns, saving millions in downtime costs.</div>
+      </div>
+      <div class="card">
+        <h3>Autonomous Robots</h3>
+        <p>Self-learning robots...</p>
+        <div class="details">These robots can navigate warehouses, deliver materials, and adapt to new environments without human intervention.</div>
+      </div>
+      <div class="card">
+        <h3>Digital Twins</h3>
+        <p>Virtual replicas...</p>
+        <div class="details">Digital twins allow real-time simulation of machines and factories, enabling safe testing and optimization before real deployment.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Table -->
+  <section class="projects">
+    <h2 style="text-align:center;">Automation Offices & Projects</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Location</th>
+          <th>Projects</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Nagapattinam</td><td>90</td></tr>
+        <tr><td>2</td><td>Vijayawada</td><td>50</td></tr>
+        <tr><td>3</td><td>Tokyo</td><td>40</td></tr>
+        <tr><td>4</td><td>Gnijó</td><td>50</td></tr>
+        <tr><td>5</td><td>New Delhi</td><td>60</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <a href="harish main.html" class="back-btn">← Back to Home</a>
+  </footer>
+
+  <!-- Chatbot Toggle Button -->
+  <div id="chat-toggle">💬</div>
+
+  <!-- Chatbot Widget -->
+  <div id="chatbot">
+    <div id="chat-header">🤖 TKS AI Assistant</div>
+    <div id="chat-box"></div>
+    <div id="chat-input">
+      <input type="text" id="user-input" placeholder="Ask about projects or AI systems...">
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    // Expand/Collapse card details
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('active');
+      });
+    });
+
+    // Chatbot Toggle
+    const chatbot = document.getElementById('chatbot');
+    const toggle = document.getElementById('chat-toggle');
+    toggle.addEventListener('click', () => {
+      chatbot.style.display = chatbot.style.display === "flex" ? "none" : "flex";
+    });
+
+    // Chatbot Logic
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    function addMessage(sender, text) {
+      let msg = document.createElement('div');
+      msg.className = sender;
+      msg.textContent = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function botReply(input) {
+      input = input.toLowerCase();
+      if (input.includes("projects")) return "We currently have projects in Nagapattinam (90), Vijayawada (50), Tokyo (40), Gnijó (50), and New Delhi (60).";
+      if (input.includes("ai") || input.includes("systems")) return "Our AI systems include Manufacturing Automation, Predictive Maintenance, Autonomous Robots, and Digital Twins.";
+      if (input.includes("hello")) return "Hello 👋 I’m your TKS AI Assistant. Ask me about automation!";
+      return "I’m not sure about that 🤔, but I can tell you about projects and AI systems!";
+    }
+
+    sendBtn.addEventListener('click', () => {
+      let text = userInput.value.trim();
+      if (text) {
+        addMessage("user", text);
+        let reply = botReply(text);
+        setTimeout(() => addMessage("bot", reply), 500);
+        userInput.value = "";
+      }
+    });
+  </script>
+  
+  <script src="Automation.js"></script>
+</body>
+</html>

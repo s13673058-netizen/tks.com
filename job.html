@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKS Job Application</title>
+   <link rel="stylesheet" href="har2.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>TKS Industrial Company Limited</h1>
+    <h2>Job Application Form</h2>
+
+    <form id="jobForm">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+        <label for="position">Position Applying For:</label>
+        <select id="position" required>
+            <option value="">Select a position</option>
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="Marketing Executive">Marketing Executive</option>
+            <option value="HR Manager">HR Manager</option>
+            <option value="Accountant">Accountant</option>
+        </select>
+
+        <label for="resume">Upload Resume:</label>
+        <input type="file" id="resume" required>
+
+        <label for="cover">Cover Letter:</label>
+        <textarea id="cover" rows="5" placeholder="Write a short cover letter" required></textarea>
+
+        <a href="sufjop.html" class="btn">Submit Application</a>
+
+    </form>
+
+    <div id="message"></div>
+    <br>
+    <a href="harish.html">Back to Home</a>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

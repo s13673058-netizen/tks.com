@@ -1,0 +1,46 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #add8e6; /* light blue */
+  margin: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #00008b;
+}
+
+table {
+  width: 80%;
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+
+table, th, td {
+  border: 1px solid #00008b;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+}
+
+tbody tr:hover {
+  background-color: #87cefa; /* slightly darker blue on hover */
+  cursor: pointer;
+}
+
+a {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  background-color: #00008b;
+  padding: 10px 20px;
+  border-radius: 5px;
+  width: 120px;
+  margin: 20px auto;
+}
+
+a:hover {
+  background-color: #000050;
+}
